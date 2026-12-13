@@ -26,7 +26,7 @@ META_COLS = ["_source_file", "_ingested_at"]
 
 
 def _ts(c: str) -> Column:
-    return F.to_timestamp(F.trim(F.col(c)), TS_FORMAT)
+       return F.try_to_timestamp(F.trim(F.col(c)), F.lit(TS_FORMAT))
 
 
 def _str(c: str) -> Column:
@@ -35,11 +35,11 @@ def _str(c: str) -> Column:
 
 
 def _dbl(c: str) -> Column:
-    return F.trim(F.col(c)).cast("double")
+    return F.trim(F.col(c)).try_cast("double")
 
 
 def _int(c: str) -> Column:
-    return F.trim(F.col(c)).cast("int")
+    return F.trim(F.col(c)).try_cast("int")
 
 
 # ---------------------------------------------------------------- casts
