@@ -39,13 +39,21 @@ flowchart LR
 | --- | --- |
 | Orders loaded | 27,582 (Sep 2016 – Sep 2017, 12 monthly drops) |
 | Rows across all bronze and silver tables | 250,904 per layer, 8 entities |
-| Rows quarantined | 0 (all 25 rules passed on the source data) |
+| Rows quarantined | 0 from the source data; 4 of 4 deliberately bad test orders caught (see below) |
 | Data quality checks per run | 21, all passing |
 | Full orchestrated job (5 tasks, serverless) | 3 min 23 s |
 | Incremental load (3 new months, 12 files) | 47 s, only new files read |
 | Revenue, Jan → Sep 2017 | R$137K → R$717K per month (about 5×) |
 | Late delivery rate | 3.6% |
 | Avg review: late vs on-time orders | 2.48 vs 4.30 |
+
+### Data quality in action
+
+To prove the rules work, I dropped a file of 4 deliberately broken orders into the landing zone: a missing customer, an invalid status, a delivery dated before the purchase, and an unparseable purchase date. Every one was caught and quarantined with the rule it broke, and none reached silver, gold or the dashboard.
+
+![Quarantined test orders](quarantine.png)
+
+The test also exposed a real bug: Databricks serverless runs with ANSI mode on, so `to_timestamp('not-a-date')` failed the whole job instead of returning NULL. Switching to `try_to_timestamp` and `try_cast` turned bad values into NULLs, which the not-null rules then quarantine. One bad row can no longer stop the pipeline.
 
 ### Pipeline run
 
