@@ -1,6 +1,6 @@
 # Olist E-Commerce Lakehouse on Databricks
 
-A medallion lakehouse (bronze → silver → gold) that loads ~100K real e-commerce orders incrementally, quarantines bad data, and models it into a star schema and business marts that answer two questions:
+A medallion lakehouse (bronze → silver → gold) that loads 250K real e-commerce orders incrementally, quarantines bad data, and models it into a star schema and business marts that answer two questions:
 
 1. **Which sellers miss their delivery promises, and does it hurt customer reviews?**
 2. **Where is revenue growing or slowing, by month and by product category?**
