@@ -76,9 +76,9 @@ for entity in ENTITY_NAMES:
 
 if spark.catalog.tableExists(QUARANTINE):
     display(spark.sql(f"""
-        SELECT entity, explode(failed_rules) AS rule, count(*) AS rows
-        FROM {QUARANTINE}
-        GROUP BY ALL
+               SELECT entity, rule, count(*) AS rows
+        FROM (SELECT entity, explode(failed_rules) AS rule FROM {QUARANTINE})
+        GROUP BY entity, rule
         ORDER BY rows DESC
     """))
 else:
