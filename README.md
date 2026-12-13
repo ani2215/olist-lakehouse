@@ -31,21 +31,27 @@ flowchart LR
 
 ## Results
 
-> Fill these in after your first full run. Real numbers make the project credible.
+![Dashboard](dashboard.png)
+
+**Key finding:** late deliveries are rare (3.6% of orders) but costly: late orders average **2.48 stars vs 4.30** for on-time orders. The worst seller is late on **29.4%** of its orders, so fixing a small group of sellers protects ratings across the marketplace.
 
 | Metric | Value |
 | --- | --- |
-| Orders processed | _e.g. 99,441_ |
-| Rows across all silver tables | _…_ |
-| Rows quarantined (and top reason) | _…_ |
-| Full pipeline run time (serverless) | _…_ |
-| Incremental run, 1 new month | _… (only new files read)_ |
-| Late delivery rate | _…%_ |
-| Avg review: late vs on-time orders | _… vs …_ |
+| Orders loaded | 27,582 (Sep 2016 – Sep 2017, 12 monthly drops) |
+| Rows across all bronze and silver tables | 250,904 per layer, 8 entities |
+| Rows quarantined | 0 (all 25 rules passed on the source data) |
+| Data quality checks per run | 21, all passing |
+| Full orchestrated job (5 tasks, serverless) | 3 min 23 s |
+| Incremental load (3 new months, 12 files) | 47 s, only new files read |
+| Revenue, Jan → Sep 2017 | R$137K → R$717K per month (about 5×) |
+| Late delivery rate | 3.6% |
+| Avg review: late vs on-time orders | 2.48 vs 4.30 |
 
-**Key finding:** _one sentence, e.g. "Late orders average X stars vs Y on time; the 15 worst sellers account for Z% of late deliveries."_
+### Pipeline run
 
-_Add dashboard screenshots to `docs/` and embed them here._
+![Databricks job run](pipeline-run.png)
+
+The job is defined as code in `databricks.yml` and deployed with Databricks Asset Bundles: setup → bronze → silver → gold → data quality.
 
 ## Design decisions
 
